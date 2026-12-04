@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sp500"
+version = "1.1.0"
+description = "S&P 500 monthly forecasting with LSTM-based models"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "joblib>=1.3",
+    "matplotlib>=3.7",
+    "torch>=2.0",
+    "xgboost>=2.0",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dashboard = ["streamlit>=1.45", "plotly>=5.20"]
+collect = ["fredapi>=0.5", "yfinance>=0.2"]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+markers = ["slow: full training runs (deselect with -m 'not slow')"]
