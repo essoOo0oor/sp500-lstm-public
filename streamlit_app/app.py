@@ -1,11 +1,16 @@
 """Public Overview and Research views for the monthly forecast experiments."""
 
+import sys
+from pathlib import Path
+
 import numpy as np
 import plotly.graph_objects as go
 import streamlit as st
 
 import inputs as preview_inputs
 import layout as S
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from sp500.demo import DEMO_SEED, make_synthetic_data
 from sp500.experiments.walk_forward import (

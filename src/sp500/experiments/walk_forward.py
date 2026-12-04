@@ -30,7 +30,6 @@ from sklearn.preprocessing import StandardScaler
 
 from ..config import PROJECT_ROOT
 from ..metrics import return_metrics
-from .common import save_csv
 
 log = logging.getLogger(__name__)
 
@@ -217,6 +216,8 @@ def warn_seen_months(end):
 def run_experiment(raw_path, out_dir, start=DEFAULT_START, end=DEFAULT_END, refit_every=12,
                    alphas=RIDGE_ALPHAS):
     """Run the walk-forward on a raw snapshot and write predictions, summary and settings."""
+    from .common import save_csv
+
     includes_seen = warn_seen_months(end)
 
     predictions, refits = run_walk_forward(load_monthly(raw_path), start, end, refit_every, alphas)
