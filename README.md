@@ -5,6 +5,7 @@ I started this project to practice using LSTMs on economic time series. The task
 The first runs made LagAware Attention LSTM look like the strongest model. The ranking changed after I gave each model its own random seed, so I revisited the results using return errors and a historical-mean baseline. This repository shares the experiment code and aggregate results from those runs.
 
 I published this as a separate repository so readers can inspect the code and reported results while the original research snapshot stays private. I had not verified redistribution terms for every Yahoo Finance and FRED series in that snapshot, so the dashboard and demo use generated monthly data. The synthetic inputs let readers run the evaluation workflow. Reproducing the reported market-data scores requires the original inputs.
+Because the synthetic data has no predictable signal, demo scores are close to chance and should not be compared with the reported ones.
 
 ## What I found
 
@@ -36,6 +37,8 @@ The expanding historical mean had the lowest return RMSE. It updates monthly as 
 ### Attention LSTM in the same walk-forward
 
 The Attention LSTM was added to the same 112 months, with the same seven inputs and yearly refit dates, using five seeds and the repository's existing training settings.
+
+Both models use the same seven monthly features built from six raw columns: S&P 500 1-month and 12-month log returns, NASDAQ 1-month log return, log VIX, DXY 1-month log return, the 10y–2y term spread, and the 1-month change in the 10-year yield. Rate features are lagged one extra month for publication delay. Ridge uses only the latest row (1 × 7), while the Attention LSTM reads the last 12 rows (12 × 7) as a sequence.
 
 | Forecast | Return RMSE | Out-of-sample R² |
 |---|---:|---:|
