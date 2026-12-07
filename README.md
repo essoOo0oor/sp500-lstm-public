@@ -4,6 +4,8 @@ I started this project to practice using LSTMs on economic time series. The task
 
 The first runs made LagAware Attention LSTM look like the strongest model. The ranking changed after I gave each model its own random seed, so I revisited the results using return errors and a historical-mean baseline. This repository shares the experiment code and aggregate results from those runs.
 
+I published this as a separate repository so readers can inspect the code and reported results while the original research snapshot stays private. I had not verified redistribution terms for every Yahoo Finance and FRED series in that snapshot, so the dashboard and demo use generated monthly data. The synthetic inputs let readers run the evaluation workflow. Reproducing the reported market-data scores requires the original inputs.
+
 ## What I found
 
 ### LSTM experiments · May 2021–May 2026
