@@ -160,7 +160,7 @@ def market_results():
 def reproduce():
     S.render_header("Reproduce the workflow", "Run the baseline evaluation on fictional inputs.", icon="experiment")
     heading("SYNTHETIC EVALUATION", "Run the four baseline rules on fictional monthly inputs")
-    st.caption("Because the synthetic data has no predictable signal, demo scores are close to chance and should not be compared with the reported ones.")
+    st.caption("The synthetic data is generated without a predictive relationship between past inputs and future return fluctuations. Use the demo to run the evaluation workflow. Its scores describe the synthetic data only.")
     controls, results = st.columns([1, 2.2], gap="large")
     with controls:
         st.caption(
