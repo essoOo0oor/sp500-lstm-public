@@ -52,7 +52,7 @@ class ExperimentConfig:
         )
 
 
-# Frozen v1.0 settings. Do not edit: tests compare against output/results_v1/.
+# Frozen v1.0 settings used for the reported results. Do not edit.
 V1 = ExperimentConfig()
 
 # v1 settings with independent per-model seeding.

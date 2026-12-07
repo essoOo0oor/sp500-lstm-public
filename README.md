@@ -68,10 +68,11 @@ Open `summary.csv` in either output folder to see the scores from the fictional 
 
 ### Dashboard
 
-From the repository root, install the dashboard extras and start Streamlit:
+Live demo: https://sp500-lstm-public.streamlit.app/
+From the repository root, install the dashboard requirements and start Streamlit: 
 
 ```bash
-python -m pip install -e ".[dashboard]"
+python -m pip install -r streamlit_app/requirements.txt
 python -m streamlit run streamlit_app/app.py
 ```
 
